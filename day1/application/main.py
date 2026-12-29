@@ -19,36 +19,33 @@ while True:
     choice = input("Enter your choice: ")
 
     if choice == "1":
-        # Read student details
         name = input("Enter student name: ")
         age = int(input("Enter student age: "))
         python = float(input("Enter Python marks: "))
         mathematics = float(input("Enter Mathematics marks: "))
         communication = float(input("Enter Communication marks: "))
 
-        # Create a Student object
         student = Student(
-            name,
-            age,
-            python,
-            mathematics,
-            communication
+            name, age, python, mathematics, communication
         )
 
-        # Add student
         manager.add_student(student)
-
-        # Save students
         save_students(manager.students, "students.json")
 
         print("Student added successfully.")
 
     elif choice == "2":
-        manager.view_students()
+        print("\n===== Student Details =====")
+
+        if len(manager.students) == 0:
+            print("No students found.")
+        else:
+            for student in manager.students:
+                student.display()
+                print("--------------------")
 
     elif choice == "3":
         name = input("Enter student name: ")
-
         student = manager.find_student(name)
 
         if student:
@@ -63,10 +60,7 @@ while True:
         communication = float(input("Enter new Communication marks: "))
 
         if manager.update_student(
-            name,
-            python,
-            mathematics,
-            communication
+            name, python, mathematics, communication
         ):
             save_students(manager.students, "students.json")
             print("Student updated successfully.")
@@ -87,4 +81,4 @@ while True:
         break
 
     else:
-        print("Invalid choice.")
+        print("Invalid choice. Please try again.")
